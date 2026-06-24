@@ -72,11 +72,11 @@ curl https://app.simpledocs.com/api/v1/workflows/k9Xp2m/schema \
     "requester_email",
     "counterparty_name",
     "counterparty_email",
-    "counterparty_organization_name"
+    "counterparty_organization_name",
+    "internal_signer_email"
   ],
   "optional_fields": [
     "support_documents[]",
-    "internal_signer_email",
     "merge_documents_into_pdf"
   ],
   "required_variables": ["purpose"],
@@ -106,7 +106,7 @@ curl https://app.simpledocs.com/api/v1/workflows/k9Xp2m/schema \
       "properties": { "type": "file" }
     },
     "internal_signer_email": {
-      "required": false,
+      "required": true,
       "properties": {
         "type": "string",
         "options": ["alice@yourcompany.com", "carol@yourcompany.com"]
@@ -140,6 +140,35 @@ curl https://app.simpledocs.com/api/v1/workflows/k9Xp2m/schema \
   }
 }
 ```
+
+### Multi-signer workflows
+
+When a workflow supports multiple internal signers, `internal_signer_emails[]` replaces `internal_signer_email` in the schema. It appears in `required_fields` and accepts an ordered array of signer emails.
+
+```json
+{
+  "required_fields": [
+    "workflow_id",
+    "requester_email",
+    "counterparty_name",
+    "counterparty_email",
+    "counterparty_organization_name",
+    "internal_signer_emails[]"
+  ],
+  "optional_fields": ["support_documents[]", "merge_documents_into_pdf"],
+  "fields_properties": {
+    "internal_signer_emails[]": {
+      "required": true,
+      "properties": {
+        "type": "array",
+        "options": ["alice@yourcompany.com", "carol@yourcompany.com", "eve@yourcompany.com"]
+      }
+    }
+  }
+}
+```
+
+Check `options` for the list of valid signer emails before creating a request.
 
 ### Reading the schema
 
