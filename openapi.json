@@ -608,6 +608,30 @@
           "422": { "$ref": "#/components/responses/UnprocessableEntity" }
         }
       }
+    },
+    "/v1/webhooks/{id}": {
+      "delete": {
+        "operationId": "deleteWebhook",
+        "summary": "Delete a webhook",
+        "description": "Permanently delete a webhook registration, including its event subscriptions and delivery logs.\n\nAfter deletion, no new deliveries are sent to the endpoint. Deliveries that were already queued for the webhook are discarded rather than retried. Deletion cannot be undone — to receive events again, register a new webhook.\n\nRequires the `write` scope.",
+        "tags": ["Webhooks"],
+        "security": [{ "bearerAuth": ["write"] }],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "The webhook's ID, as returned by the list and create endpoints.",
+            "schema": { "type": "string", "example": "42" }
+          }
+        ],
+        "responses": {
+          "204": { "description": "The webhook was deleted. The response has no body." },
+          "401": { "$ref": "#/components/responses/Unauthorized" },
+          "403": { "$ref": "#/components/responses/Forbidden" },
+          "404": { "$ref": "#/components/responses/NotFound" }
+        }
+      }
     }
   },
   "components": {
