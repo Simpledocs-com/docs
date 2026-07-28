@@ -168,7 +168,8 @@
             "group": "Webhooks",
             "pages": [
               "api-reference/webhooks/list-webhooks",
-              "api-reference/webhooks/create-webhook"
+              "api-reference/webhooks/create-webhook",
+              "api-reference/webhooks/delete-webhook"
             ]
           }
         ]

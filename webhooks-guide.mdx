@@ -157,3 +157,20 @@ curl https://app.simpledocs.com/api/v1/webhooks \
   }
 }
 ```
+
+## Deleting a webhook
+
+When you no longer want to receive events at an endpoint, delete its registration with the [Delete webhook](/api-reference/webhooks/delete-webhook) endpoint. You'll need a token with the `write` scope.
+
+```bash
+curl -X DELETE https://app.simpledocs.com/api/v1/webhooks/42 \
+  -H "Authorization: Bearer YOUR_ACCESS_TOKEN"
+```
+
+A successful deletion returns `204 No Content` with an empty body. Deleting an unknown webhook ID returns `404`.
+
+<Warning>
+Deletion is permanent and cannot be undone. It removes the webhook's event subscriptions and delivery logs. To receive events again, register a new webhook.
+</Warning>
+
+After deletion, SimpleDocs stops sending events to the endpoint immediately — deliveries that were already queued for the webhook are discarded rather than retried.
